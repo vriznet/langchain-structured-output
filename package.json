@@ -1,5 +1,5 @@
 {
-  "name": "typescript-template",
+  "name": "langchain-structured-output",
   "version": "1.0.0",
   "description": "",
   "scripts": {
@@ -9,10 +9,17 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@langchain/anthropic": "^0.3.33",
+    "@langchain/core": "^1.0.2",
+    "@langchain/langgraph": "^1.0.1",
+    "@langchain/openai": "^1.0.0",
+    "dotenv": "^17.2.3",
+    "langchain": "^1.0.2",
     "morgan": "^1.10.1",
     "nodemon": "^3.1.10",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
     "@types/morgan": "^1.9.10",
