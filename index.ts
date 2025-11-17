@@ -1,29 +1,25 @@
 import 'dotenv/config';
-import { createAgent, HumanMessage } from 'langchain';
+import { createAgent, HumanMessage, providerStrategy } from 'langchain';
 import * as z from 'zod/v3';
-import { ZodSchema } from 'zod/v3';
 
-type ResponseFormat<StructuredResponseT = { title: string; content: string }> =
-  | ZodSchema<StructuredResponseT> // a Zod schema
-  | Record<string, unknown>; // a JSON schema
-
-const structuredSchema: ResponseFormat = z.object({
-  title: z.string().describe('The title of the article'),
-  content: z.string().describe('The main content of the article'),
+const ContactInfo = z.object({
+  name: z.string().describe('The name of the person'),
+  email: z.string().email().describe('The email address of the person'),
+  phone: z.string().describe('The phone number of the person'),
 });
 
 const agent = createAgent({
   model: 'openai:gpt-4o',
-  responseFormat: structuredSchema,
+  responseFormat: providerStrategy(ContactInfo),
 });
 
 (async () => {
   const response = await agent.invoke({
     messages: [
       new HumanMessage(
-        'Write a short article about the benefits of TypeScript.'
+        'Extract contact info from: John Doe, john@example.com, (555) 123-4567'
       ),
     ],
   });
-  console.log('Structured Response:', response);
+  console.log('Structured Response:', response.structuredResponse);
 })();
